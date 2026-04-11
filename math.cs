@@ -5,23 +5,57 @@ public class HelloWorld
     public static void Main(string[] args)
     {
         Console.WriteLine("Enter a number:");
-        int one = Convert.ToInt32(Console.ReadLine());
+                String lineOne = Console.ReadLine();
+        int one = 0;
+        bool pass = false;
+        try {
+            if(int.TryParse(lineOne, out int value)) {
+                one = Int32.Parse(lineOne);
+                pass = true;
+            } else {
+                throw new NonIntegerException("You must enter an integer");
+            }
+            one = Int32.Parse(lineOne);
+            pass = true;
+        } 
+        catch (NonIntegerException nie) {
+            Console.WriteLine(nie);
+            pass = false;
+        }
+        
         Console.WriteLine("Enter another number:");
-        int two = Convert.ToInt32(Console.ReadLine());
-        Console.WriteLine(one);
-        
-        Addition addition = new Addition();
-        int addOutput = addition.add(one,two);
-        Console.WriteLine ("Adding " + one + " + " + two + " = " + addOutput);
-        
-        Multiplication multiplication = new Multiplication();
-        int multOutput = multiplication.multiply(one,two);
-        Console.WriteLine ("Multiplying " + one + " * " + two + " = " + multOutput);
-        
-        Exponent exponent = new Exponent();
-        int raiseOutput = exponent.raise(one,two);
-        Console.WriteLine ("Raising " + one + " by the power of " + two + " = " + raiseOutput);
+        String lineTwo = Console.ReadLine();
+        int two = 0;
+        bool pass2 = false;
+        try {
+            two = Int32.Parse(lineTwo);
+            pass2 = true;
+        } 
+        catch (FormatException) {
+            Console.WriteLine(lineTwo + " is not an integer");
+            pass2 = false;
+        }
+
+        if (pass == true && pass2 == true) {
+            Addition addition = new Addition();
+            int addOutput = addition.add(one,two);
+            Console.WriteLine ("Adding " + one + " + " + two + " = " + addOutput);
+            
+            Multiplication multiplication = new Multiplication();
+            int multOutput = multiplication.multiply(one,two);
+            Console.WriteLine ("Multiplying " + one + " * " + two + " = " + multOutput);
+            
+            Exponent exponent = new Exponent();
+            int raiseOutput = exponent.raise(one,two);
+            Console.WriteLine ("Raising " + one + " by the power of " + two + " = " + raiseOutput);
+        }
     }
+}
+
+
+class NonIntegerException : FormatException
+{
+    public NonIntegerException(string message) : base(message) { }
 }
 
 
